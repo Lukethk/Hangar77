@@ -9,13 +9,14 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: [
+        'icons/plane.svg',
         'icons/apple-touch-icon-180x180.png',
         'icons/safari-pinned-tab.svg'
       ],
       manifest: {
-        name: 'Mi PWA React',
-        short_name: 'MiPWA',
-        description: 'PWA con React y Vite',
+        name: 'Hangar77',
+        short_name: 'Hangar77',
+        description: 'Cálculo de peso y balance para avionetas',
         start_url: '/',
         display: 'standalone',
         background_color: '#1C1C1C',
