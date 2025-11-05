@@ -29,15 +29,25 @@ a:hover {
   color: var(--text-secondary);
 }
 
+/* Global reset para responsive y evitar desbordes */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 html, body {
   height: 100%;
   margin: 0;
-  display: flex;
-  place-items: center;
+  display: block; /* evitar centrado heredado del template */
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100svh; /* altura real en iOS 16+ */
   background: var(--bg-primary);
   color: var(--text-primary);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+  overflow-x: hidden; /* eliminar scroll lateral */
+  font-size: clamp(14px, 2.8vw, 16px); /* tipografía fluida */
 }
 
 h1 {
@@ -78,4 +88,8 @@ body {
   min-height: 100svh; /* iOS 16+: altura real, evita bug de barra */
   overscroll-behavior-y: contain; /* evita scroll chaining molesto */
   -webkit-tap-highlight-color: transparent; /* elimina highlight al tocar */
+}
+img, svg {
+  max-width: 100%;
+  height: auto; /* evita overflow por gráficos */
 }

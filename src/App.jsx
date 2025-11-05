@@ -70,6 +70,13 @@ function App() {
         </div>
       </header>
 
+      {/* Backdrop clicable para cerrar el overlay del sidebar */}
+      <div
+        className={`backdrop ${menuOpen ? 'visible' : ''}`}
+        onClick={() => setMenuOpen(false)}
+        aria-hidden={!menuOpen}
+      />
+
       <aside id="sidebar" className="sidebar" aria-label="Barra lateral">
         <nav className="nav" role="navigation">
           <a
